@@ -32,7 +32,7 @@ for its folder.
   `<solution-dir>/.cmsis/kb/`.
 
 Run **CMSIS Developer Assistant: Open Knowledge Browser** and find the entry
-by its ID. These steps require a CDA version that provides the index commands.
+by its ID.
 
 ## Knowledge entry format
 
@@ -88,8 +88,8 @@ Open the [FirstBoot example](example/README.md) in VS Code and index its
 
 > Verify first boot for this project.
 
-The example includes a `Simulator` target. If you have a connected
-NUCLEO-F756ZG board, you can also try this prompt:
+The example includes a `Simulator` target. If you have a hardware board, you may also
+try a prompt like this:
 
 > Add a target to the FirstBoot solution for my connected NUCLEO-F756ZG board.
 > Configure ST-Link for semihosting, then verify first boot.
