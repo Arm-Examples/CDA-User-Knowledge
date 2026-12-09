@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+solution:
+  created-for: CMSIS-Toolbox@2.16.0
+  description: Verify first boot with CMSIS Developer Assistant
+  compiler: AC6
+  packs:
+    - pack: ARM::CMSIS@6.3.0
+    - pack: ARM::Cortex_DFP@1.2.0
+  target-types:
+    - type: CM4
+      device: ARM::ARMCM4
+      target-set:
+        - set:
+          images:
+            - project-context: FirstBoot.Debug
+          debugger:
+            name: Arm-FVP
+            model: FVP_MPS2_Cortex-M4
+            config-file: fvp_config.txt
+  build-types:
+    - type: Debug
+      debug: on
+      optimize: none
+  projects:
+    - project: FirstBoot.cproject.yml

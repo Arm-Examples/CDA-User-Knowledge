@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+project:
+  groups:
+    - group: Abstract
+      files:
+        - file: README.md
+    - group: Application
+      files:
+        - file: main.c
+  components:
+    - component: CMSIS:CORE
+    - component: Device:Startup&C Startup
+  misc:
+    - for-compiler: AC6
+      Link:
+        - --entry=Reset_Handler
