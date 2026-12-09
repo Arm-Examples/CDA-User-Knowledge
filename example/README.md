@@ -11,7 +11,7 @@ semihosting for its `Hello World` output.
 2. In the CMSIS view, use **Open Solution in Workspace** to open
    `FirstBoot.csolution.yml`. Activate the tools environment and refresh the
    solution to prepare its packs and startup files.
-3. Run **CMSIS Developer Assistant: Build Workspace Knowledge Index**. CDA
+3. Run **CMSIS Developer Assistant: Build Solution Knowledge Index**. CDA
    reads [`verify-first-boot.md`](.cmsis/kb/verify-first-boot.md) from
    `.cmsis/kb/` beside the solution and writes the workspace knowledge index.
 4. Run **CMSIS Developer Assistant: Open Knowledge Browser** and find
