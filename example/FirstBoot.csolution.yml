@@ -4,10 +4,10 @@ solution:
   description: Verify first boot with CMSIS Developer Assistant
   compiler: AC6
   packs:
-    - pack: ARM::CMSIS@6.3.0
+    - pack: ARM::CMSIS@6.4.0
     - pack: ARM::Cortex_DFP@1.2.0
   target-types:
-    - type: CM4
+    - type: Simulator
       device: ARM::ARMCM4
       target-set:
         - set:

@@ -1,0 +1,65 @@
+name: Test FirstBoot
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 4 1 * *'
+      timezone: Europe/Berlin
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: First boot on the Cortex-M4 FVP
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: example
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Activate vcpkg environment
+        uses: ARM-software/cmsis-actions/vcpkg@v1
+        with:
+          config: example/vcpkg-configuration.json
+
+      # Use the default Arm evaluation license for this example.
+      - name: Activate Arm tool license
+        uses: ARM-software/cmsis-actions/armlm@v1
+
+      - name: Build Simulator target
+        run: cbuild FirstBoot.csolution.yml --active Simulator --packs
+
+      - name: Run FirstBoot on the FVP
+        run: |
+          # FirstBoot keeps running after printing its greeting.
+          FVP_MPS2_Cortex-M4 -f fvp_config.txt \
+            -a out/FirstBoot/Simulator/Debug/FirstBoot.axf \
+            --simlimit 1 2>&1 | tee fvp.log
+
+      - name: Verify the semihosted greeting
+        run: sed 's/\r$//' fvp.log | grep -Fx 'Hello World'
+
+      - name: Upload build and simulation output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: firstboot-simulator
+          path: |
+            example/out/
+            example/fvp.log
+          if-no-files-found: warn

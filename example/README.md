@@ -18,8 +18,8 @@ semihosting for its `Hello World` output.
    `example.verify-first-boot`.
 5. Ask the configured agent: **Verify first boot for this project.**
 
-For `FirstBoot.Debug+CM4`, **CMSIS Run** prints the exact line `Hello World`
-through FVP semihosting and exits. That output is the expected verification
-evidence.
+For `FirstBoot.Debug+Simulator`, **CMSIS Run** prints the exact line `Hello World`
+through FVP semihosting and keeps running. Stop the run after checking the
+output.
 
 To create your own entry, follow the [repository guide](../README.md).

@@ -1,6 +1,9 @@
+[![Test FirstBoot](https://github.com/Arm-Examples/CDA-User-Knowledge/actions/workflows/test-firstboot.yml/badge.svg?branch=main)](https://github.com/Arm-Examples/CDA-User-Knowledge/actions/workflows/test-firstboot.yml)
+
 # CDA User Knowledge
 
-[CMSIS Developer Assistant (CDA)](https://marketplace.visualstudio.com/items?itemName=arm.cmsis-developer-assistant) uses a knowledge base built from Markdown files. Compared to classic agent skills the benefits are:
+[CMSIS Developer Assistant (CDA)](https://marketplace.visualstudio.com/items?itemName=arm.cmsis-developer-assistant)
+uses a knowledge base built from Markdown files.
 
 - Different AI agents can use the same guidance.
 - CDA loads only what each task needs, keeping the agent's context small.
@@ -18,22 +21,18 @@ with everyone who works on a specific project.
 | Personal, across workspaces | `~/.cmsis/kb/` |
 | Shared with the project | `<solution-dir>/.cmsis/kb/` |
 
+## Index and find an entry
 
-## Create a knowledge entry
+After saving an entry, open the VS Code Command Palette and run the command
+for its folder.
 
-1. Complete and verify the task on a representative project. Keep the working
-   artifact, console output, or other evidence that proves the procedure works.
-2. Save the entry as a descriptively named Markdown file in the chosen folder.
-   Follow the [knowledge entry format](#knowledge-entry-format).
-3. In VS Code, run the command for your chosen folder.
-   - **CMSIS Developer Assistant: Build User Knowledge Index** for
-     `~/.cmsis/kb/`.
-   - **CMSIS Developer Assistant: Build Workspace Knowledge Index** for a
-     solution-local `.cmsis/kb/` directory.
-4. Run **CMSIS Developer Assistant: Open Knowledge Browser**, find the entry by
-   its `id`, and test it on the representative project.
-5. Revise the entry until the indexed guidance produces the verified result.
-   Change `status` from `draft` to `reviewed` after review.
+- **CMSIS Developer Assistant: Build User Knowledge Index** for
+  `~/.cmsis/kb/`.
+- **CMSIS Developer Assistant: Build Workspace Knowledge Index** for
+  `<solution-dir>/.cmsis/kb/`.
+
+Run **CMSIS Developer Assistant: Open Knowledge Browser** and find the entry
+by its ID. These steps require a CDA version that provides the index commands.
 
 ## Knowledge entry format
 
@@ -43,7 +42,7 @@ in Markdown after the closing delimiter.
 
 | Field | Required | Description |
 | --- | --- | --- |
-| `id` | Yes | Stable, unique unit ID. Start with a lowercase letter or digit. Use lowercase letters, digits, hyphens, underscores, and dots. |
+| `id` | Yes | Stable, unique entry ID. Start with a lowercase letter or digit. Use lowercase letters, digits, hyphens, underscores, and dots. |
 | `type` | Yes | `concept`, `procedure`, `rule`, `pattern`, or `troubleshooting` (see table below). |
 | `title` | Yes | One-line title displayed in the Knowledge Browser. |
 | `summary` | Yes | Search-result summary of up to 40 words. |
@@ -82,25 +81,57 @@ license: Apache-2.0
    report output verification as pending.
 ```
 
-## How to create knowledge units
+## Try the FirstBoot example
 
-CDA can help to create knowledge units. Use this two-step approach:
+Open the [FirstBoot example](example/README.md) in VS Code and index its
+[project knowledge entry](example/.cmsis/kb/verify-first-boot.md). Ask CDA to use it:
 
-1. Complete the task by prompting CDA on a representative project. Review the result and save the working artifact or other evidence.
-2. Ask CDA to turn that work into a reusable knowledge unit. Give it the verified artifact, the destination, and the expected outcome. Have it capture the prerequisites, steps, and a repeatable check.
+> Verify first boot for this project.
+
+The example includes a `Simulator` target. If you have a connected
+NUCLEO-F756ZG board, you can also try this prompt:
+
+> Add a target to the FirstBoot solution for my connected NUCLEO-F756ZG board.
+> Configure ST-Link for semihosting, then verify first boot.
+
+## Create a knowledge entry with CDA
+
+1. Complete a task with CDA on a representative project. Review the result
+   and save a working artifact or other evidence.
+2. In the same conversation, ask CDA to turn the verified work into a
+   reusable knowledge entry. Give it the evidence, the destination folder,
+   and the expected result. Include the prerequisites, steps, and a
+   repeatable check.
 
 ### Example: capture a GitHub Actions workflow
 
-First, work with CDA to create a GitHub Actions workflow for a representative csolution project. Review the workflow file and a completed run. In our case we create a workflow that runs an application on FVP simulation or just validates the build step for hardware.
+Use CDA to create a GitHub Actions workflow for a representative CMSIS
+solution. Review the workflow and a completed run.
 
-Then give CDA a prompt like this:
+In the same conversation, give CDA a prompt like this:
 
-> Create a reusable CDA knowledge unit for the GitHub Actions workflow at `.cmsis/kb/` in the solution directory.
+> Create a reusable CDA knowledge entry for this GitHub Actions workflow. Save
+> it in `.cmsis/kb/` in the solution directory.
 >
-> Use CDA’s active solution. For a solution with several target types, ask whether to cover the selected target or all target types. Use a matrix to cover all targets.
+> Use CDA’s active solution. If it has several target types, ask whether to
+> cover the selected target or all targets. Use a matrix when testing all targets.
 >
-> Offer an FVP simulation test for targets that run on FVP. For hardware targets, kkKeep build-only targets in the matrix and skip the simulator step. If expected application output unknown, show a provisional output check and label it as such. Explain how to run an existing test, observe its expected output, and replace the provisional check with an assertion that verifies the result.
+> Offer an FVP test for simulator targets. Keep hardware targets in the matrix
+> as build-only jobs. If the expected output is unknown, label the output check
+> as provisional. Explain how to run the application, observe its output, and
+> turn that output into an assertion.
 >
-> Give the workflow read-only repository permissions. Use `build-<solution-name>.yml` for a build-only workflow and `test-<solution-name>.yml` when it runs FVP tests. Include prerequisites, a verification procedure, and the evidence to report.
+> Give the workflow read-only repository permissions. Use
+> `build-<solution-name>.yml` for a build-only workflow and
+> `test-<solution-name>.yml` for a workflow that runs FVP tests. Include the
+> prerequisites, verification steps, and evidence to report.
 
-Use a descriptively named Markdown file. Follow the indexing steps above, find and open the unit by ID in **Open Knowledge Browser**, and try the workflow using the indexed guidance.
+Give the Markdown file a descriptive name. Follow the
+[indexing steps](#index-and-find-an-entry), then test the indexed guidance on
+the representative project.
+
+## Related
+
+- [AVH CI Template](https://github.com/Arm-Examples/AVH_CI_Template) for running CMSIS unit tests on an Arm FVP with GitHub Actions.
+- [SEGGER RTT with pyOCD](https://github.com/Arm-Examples/SEGGER-RTT) for reading debug output while the target runs.
+- [Raspberry Pi GitHub Actions runner](https://github.com/Arm-Examples/.github/blob/main/profile/RPI_GH_Runner.md) for hardware-in-the-loop testing.
